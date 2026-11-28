@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — Implied-Value Board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>TOKEN LAUNCH RADAR <span class="dim">/ IMPLIED-VALUE BOARD</span></h1>
+    <p class="sub">200 pre-token DeFi protocols ranked by fitted implied value &middot; model <b>radar-2</b> &middot; Snapshot: DefiLlama public API, as of 2026-11-14</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="hero" id="hero" aria-label="Top 10 by implied value"></section>
+<p class="model-line" id="modelLine"></p>
+
+<section class="panel filters" aria-label="Filters">
+  <input id="q" type="search" placeholder="Search protocol…" aria-label="Search protocol">
+  <select id="cat" aria-label="Category filter"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain filter"><option value="">All chains</option></select>
+  <label class="chk"><input id="watch" type="checkbox"> Watchlist only <span class="dim">(40)</span></label>
+  <label class="min">Min TVL $ <input id="minTvl" type="number" min="0" step="10" placeholder="0"> M</label>
+  <span class="count" id="count"></span>
+</section>
+
+<section class="panel">
+  <table id="board">
+    <thead><tr>
+      <th data-k="rank">#</th>
+      <th>Protocol</th>
+      <th>Category</th>
+      <th>Chains</th>
+      <th data-k="tvl_usd" class="num">TVL</th>
+      <th data-k="change_7d" class="num">7d</th>
+      <th data-k="implied_value_usd" class="num">Implied value</th>
+      <th data-k="upside_pct" class="num">Upside</th>
+      <th class="num">Multiple</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Click a row to open its detail: scenarios, model breakdown and farm steps. <span id="sortNote"></span></p>
+</section>
+
+<section class="panel detail" id="detail" hidden></section>
+
+<section class="panel">
+  <h2>LIVE TOKENS <span class="dim">— already trading: market value, NOT implied</span></h2>
+  <p class="sub">These 24 protocols already have a token. Values below are real market caps and real mcap/TVL multiples, shown for calibration only.</p>
+  <table id="liveTable">
+    <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+    <th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th><th class="num">Multiple</th></tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>HOW THE MODEL WORKS</h2>
+  <p><b>Implied value = TVL &times; fitted mcap/TVL multiple &times; growth multiplier &times; maturity multiplier.</b></p>
+  <p>The multiple is fitted from <b>119 live protocols</b> with real market caps: the global median mcap/TVL is <b id="globMed"></b>. Where a category has at least 5 live peers, its own category median is used instead (8 categories qualify); otherwise the global median applies. Bear, base and bull scenarios use the p25, median and p75 multiples of the same peer set.</p>
+  <p>Growth multiplier rewards 7-day TVL growth (weight 0.5, floored at &minus;60%, capped at +120%). Maturity multiplier rises with protocol age toward 1.0 over 1,095 days (floor 0.6); protocols with unknown age are treated as 365 days old. Upside compares each protocol against the same protocol valued at the global median multiple.</p>
+  <p class="dim">Board floor: TVL &ge; $50M. Pre-token only; implied values are model estimates, not prices or investment advice.</p>
+</section>
+
+<footer class="dim">Snapshot: DefiLlama public API, as of 2026-11-14 &middot; Implied-Value Board, model radar-2</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
